@@ -16,7 +16,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
 | [Allegro Product API](#allegro-product-api) | `/v2/allegro/product` | 3 | Allegro Product API. Extract full product page data from allegro.pl by URL (`/produkt/`, `/oferta/`, `/ogloszenie/`). Browser rendering, 3 credits per call. Pair with Allegro Search (3 credits) for listing discovery. |
-| [Allegro Search API](#allegro-search-api) | `/v2/allegro/search` | 3 | Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. 3 credits per call. |
+| [Allegro Search API](#allegro-search-api) | `/v2/allegro/search` | 3 | Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. |
 
 ## Table of contents
 
@@ -442,7 +442,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Allegro Search API
 
-Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. 3 credits per call.
+Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination.
 
 `GET | POST https://api.piloterr.com/v2/allegro/search` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -543,7 +543,7 @@ Example response from the API reference, abridged — real values depend on the 
       "image_url": "https://a.allegroimg.com/s360/116ee2/44bad5d14926a20193c6cb2d8c29/ZLACZKA-MUFOWA-ZAPRASOWYWANA-PEX-ALUPEX-32-x-1-GW-TYP-SZCZEK-U-MOSIADZ",
       "seller_id": "36900410",
       "product_id": "8d15c247-8aeb-4b82-b078-dfae9aa50931",
-      "listing_url": "https://allegro.pl/oferta/zlaczka-mufowa-zaprasowywana-pex-alupex-32-x-1-gw-typ-szczek-u-mosiadz-13183761915?bi_s=ads&bi_m=productlisting…",
+      "listing_url": "https://allegro.pl/oferta/zlaczka-mufowa-zaprasowywana-pex-alupex-32-x-1-gw-typ-szczek-u-mosiadz-13183761915",
       "seller_name": "example",
       "is_sponsored": true,
       "delivery_info": "28,33 zł z dostawą"
