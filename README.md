@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Allegro Product API](#allegro-product-api) | `/v2/allegro/product` | 3 | Allegro Product API. Extract full product page data from allegro.pl by URL (`/produkt/`, `/oferta/`, `/ogloszenie/`). Browser rendering, 3 credits per call. Pair with Allegro Search (3 credits) for listing discovery. |
-| [Allegro Search API](#allegro-search-api) | `/v2/allegro/search` | 3 | Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. |
+| [Allegro Product API](#allegro-product-api) | `/v2/allegro/product` | 300 | Allegro Product API. Extract full product page data from allegro.pl by URL (`/produkt/`, `/oferta/`, `/ogloszenie/`). Browser rendering, 300 credits per call. Pair with Allegro Search (300 credits) for listing discovery. |
+| [Allegro Search API](#allegro-search-api) | `/v2/allegro/search` | 300 | Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. |
 
 ## Table of contents
 
@@ -47,9 +47,9 @@ pip install requests        # Python
 
 ## Allegro Product API
 
-Allegro Product API. Extract full product page data from allegro.pl by URL (`/produkt/`, `/oferta/`, `/ogloszenie/`). Browser rendering, 3 credits per call. Pair with Allegro Search (3 credits) for listing discovery.
+Allegro Product API. Extract full product page data from allegro.pl by URL (`/produkt/`, `/oferta/`, `/ogloszenie/`). Browser rendering, 300 credits per call. Pair with Allegro Search (300 credits) for listing discovery.
 
-`GET | POST https://api.piloterr.com/v2/allegro/product` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/allegro/product` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -444,7 +444,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination.
 
-`GET | POST https://api.piloterr.com/v2/allegro/search` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/allegro/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -639,7 +639,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/allegro/product` **3**, `/v2/allegro/search` **3**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/allegro/product` **300**, `/v2/allegro/search` **300**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Allegro API return?
 
