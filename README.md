@@ -8,14 +8,14 @@
 
 The **Piloterr Allegro Scraper API** lets you extract public data from Allegro as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Allegro Product API** — Allegro Product API.
+- **Allegro Product API** — Allegro product API: get a product or offer page from allegro.pl by URL, with price, seller, images, parameters, delivery and category breadcrumbs.
 - **Allegro Search API** — Allegro Search API.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Allegro Product API](#allegro-product-api) | `/v2/allegro/product` | 300 | Allegro Product API. Extract full product page data from allegro.pl by URL (`/produkt/`, `/oferta/`, `/ogloszenie/`). Browser rendering, 300 credits per call. Pair with Allegro Search (300 credits) for listing discovery. |
+| [Allegro Product API](#allegro-product-api) | `/v2/allegro/product` | 300 | Allegro product API |
 | [Allegro Search API](#allegro-search-api) | `/v2/allegro/search` | 300 | Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. |
 
 ## Table of contents
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Allegro Product API
 
-Allegro Product API. Extract full product page data from allegro.pl by URL (`/produkt/`, `/oferta/`, `/ogloszenie/`). Browser rendering, 300 credits per call. Pair with Allegro Search (300 credits) for listing discovery.
+Allegro product API: get a product or offer page from allegro.pl by URL, with price, seller, images, parameters, delivery and category breadcrumbs.
 
 `GET | POST https://api.piloterr.com/v2/allegro/product` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
