@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "https://allegro.pl/produkt/slug-uuid?offerId=123",
+  "query": "https://allegro.pl/produkt/mufa-ocynkowana-ticka-zlaczka-mufowa-fi-125-do-rur-spiro-wentylacja-6357bbc1-df4f-48ec-8e99-b346a1326f3c?offerId=16509668391",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/allegro/product?${params}`, {

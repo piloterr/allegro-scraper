@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'https://allegro.pl/produkt/slug-uuid?offerId=123',
+    'query' => 'https://allegro.pl/produkt/mufa-ocynkowana-ticka-zlaczka-mufowa-fi-125-do-rur-spiro-wentylacja-6357bbc1-df4f-48ec-8e99-b346a1326f3c?offerId=16509668391',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/allegro/product?' . $params);

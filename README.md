@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Allegro Scraper API by Piloterr – scrape Allegro data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=allegro-scraper"><img src="images/banner.png" alt="Allegro Scraper API by Piloterr – scrape Allegro data as JSON" width="100%"></a>
 </p>
 
 # Allegro Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=allegro-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Allegro Scraper API** lets you extract public data from Allegro as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Allegro Product API** — Allegro product API: get a product or offer page from allegro.pl by URL, with price, seller, images, parameters, delivery and category breadcrumbs.
-- **Allegro Search API** — Allegro Search API.
+- **Allegro Product API** — Get an Allegro.pl offer or product page by URL as JSON: name, price, images, brand, GTIN, availability and rating, for price tracking.
+- **Allegro Search API** — Search Allegro by keyword or listing URL and get offers with price in PLN, seller, image, delivery text, sponsored flag and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Allegro Product API](#allegro-product-api) | `/v2/allegro/product` | 300 | Allegro product API |
-| [Allegro Search API](#allegro-search-api) | `/v2/allegro/search` | 300 | Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination. |
+| [Allegro Product API](#allegro-product-api) | `/v2/allegro/product` | 300 | Get an Allegro.pl offer or product page by URL as JSON |
+| [Allegro Search API](#allegro-search-api) | `/v2/allegro/search` | 300 | Search Allegro by keyword or listing URL and get offers with price in PLN, seller, image, delivery text, sponsored flag and pagination. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=allegro-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Allegro Product API
 
-Allegro product API: get a product or offer page from allegro.pl by URL, with price, seller, images, parameters, delivery and category breadcrumbs.
+Get an Allegro.pl offer or product page by URL as JSON: name, price, images, brand, GTIN, availability and rating, for price tracking.
 
 `GET | POST https://api.piloterr.com/v2/allegro/product` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Allegro product API: get a product or offer page from allegro.pl by URL, with pr
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full allegro.pl product or offer URL to extract structured PDP data. |
+| `query` | string | ✅ | Full URL of an offer or product page on allegro.pl, with a /produkt/, /oferta/ or /ogloszenie/ path. The listing_url values of Allegro Search can be used. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/allegro/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://allegro.pl/produkt/slug-uuid?offerId=123",
+        "query": "https://allegro.pl/produkt/mufa-ocynkowana-ticka-zlaczka-mufowa-fi-125-do-rur-spiro-wentylacja-6357bbc1-df4f-48ec-8e99-b346a1326f3c?offerId=16509668391",
     },
     timeout=120,
 )
@@ -93,65 +93,19 @@ type AllegroProduct = {
   image?: string;
   offer?: {
     id?: string;
-    seo?: {
-      title?: string;
-      noindex?: boolean;
-      nofollow?: boolean;
-      canonical?: Record<string, unknown>;
-      description?: string;
-    };
     name?: string;
-    view?: {
-      url?: string;
-      type?: string;
-      ended?: unknown;
-      future?: unknown;
-      snapshot?: unknown;
-      restricted?: unknown;
-    };
-    coins?: unknown;
-    stock?: unknown;
     images?: {
       alt?: string;
       url?: string;
     }[];
     seller?: {
       id?: string;
-      name?: string;
-      brand?: Record<string, unknown>;
-      login?: string;
-      banner?: unknown;
       company?: Record<string, unknown>;
-      contact?: Record<string, unknown>;
-      listing?: Record<string, unknown>;
-      logotype?: unknown;
-      vacation?: unknown;
-      descriptions?: Record<string, unknown>;
-      super_seller?: unknown;
-      privacy_policy?: unknown;
-      representation?: unknown;
-      category_listing?: Record<string, unknown>;
-    };
-    charity?: unknown;
-    contact?: {
-      id?: string;
-      emails?: Record<string, unknown>[];
-      phones?: Record<string, unknown>[];
-    };
-    product?: {
-      rating?: unknown;
-      reviews?: unknown;
-    };
-    rebates?: {
-      bundles?: unknown[];
     };
     category?: {
       id?: string;
       name?: string;
       tree?: string;
-    };
-    delivery?: {
-      summary?: Record<string, unknown>[];
     };
     location?: {
       city?: string;
@@ -159,52 +113,38 @@ type AllegroProduct = {
       province?: string;
       country_code?: string;
     };
-    campaigns?: {
-      summary?: unknown[];
-    };
-    watchlist?: {
-      is_watched?: boolean;
-    };
-    automotive?: Record<string, unknown>;
-    info_boxes?: unknown[];
     parameters?: {
       id?: unknown;
       name?: string;
       values?: Record<string, unknown>[];
     }[];
-    attachments?: unknown[];
     breadcrumbs?: {
       id?: string;
       url?: string;
       name?: string;
       type?: string;
     }[];
-    publication?: {
-      ended_at?: unknown;
-      ending_at?: string;
-      starting_at?: unknown;
-      availability?: unknown;
-    };
-    installments?: unknown;
     selling_mode?: {
-      tax?: unknown;
-      cart?: unknown;
-      auction?: unknown;
-      buy_now?: unknown;
-      restricted?: unknown;
       advertisement?: Record<string, unknown>;
-      one_click_buy?: unknown;
     };
-    [key: string]: unknown;
   };
-  price?: string;
+  price?: Record<string, unknown>;
   route?: string;
   title?: string;
   erotic?: boolean;
+  offer_id?: string;
+  currency?: string;
+  images?: string[];
+  description?: string;
+  gtin?: string;
+  availability?: string;
+  condition?: string;
+  rating?: number;
+  review_count?: number;
 };
 
 const params = new URLSearchParams({
-  "query": "https://allegro.pl/produkt/slug-uuid?offerId=123",
+  "query": "https://allegro.pl/produkt/mufa-ocynkowana-ticka-zlaczka-mufowa-fi-125-do-rur-spiro-wentylacja-6357bbc1-df4f-48ec-8e99-b346a1326f3c?offerId=16509668391",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/allegro/product?${params}`, {
@@ -225,7 +165,7 @@ POST https://api.piloterr.com/v2/allegro/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://allegro.pl/produkt/slug-uuid?offerId=123"}
+{"query": "https://allegro.pl/produkt/mufa-ocynkowana-ticka-zlaczka-mufowa-fi-125-do-rur-spiro-wentylacja-6357bbc1-df4f-48ec-8e99-b346a1326f3c?offerId=16509668391"}
 ```
 </details>
 
@@ -246,26 +186,7 @@ Example response from the API reference, abridged — real values depend on the 
   "image": "https://a.allegroimg.com/original/1109e9/c8450d474d65a25d8082ca52dbf3/obejmy-fi50-fi51-fi52-i-inne-obejma-uchwyty-slupek",
   "offer": {
     "id": "11917354378",
-    "seo": {
-      "title": "obejmy fi50 fi51 fi52 i inne obejma uchwyty słupek 11917354378 - Allegro.pl",
-      "noindex": false,
-      "nofollow": false,
-      "canonical": {
-        "url": "https://allegro.pl/ogloszenie/obejmy-fi50-fi51-fi52-i-inne-obejma-uchwyty-slupek-11917354378"
-      },
-      "description": "Kup teraz na Allegro.pl za 6 zł - obejmy fi50 fi51 fi52 i inne obejma uchwyty słupek (11917354378). Allegro.pl - Radość zakupów i bezpiec…"
-    },
     "name": "obejmy fi50 fi51 fi52 i inne obejma uchwyty słupek",
-    "view": {
-      "url": "https://allegro.pl/ogloszenie/obejmy-fi50-fi51-fi52-i-inne-obejma-uchwyty-slupek-11917354378",
-      "type": "ACTIVE",
-      "ended": null,
-      "future": null,
-      "snapshot": null,
-      "restricted": null
-    },
-    "coins": null,
-    "stock": null,
     "images": [
       {
         "alt": "obejmy fi50 fi51 fi52 i inne obejma uchwyty słupek",
@@ -278,72 +199,16 @@ Example response from the API reference, abridged — real values depend on the 
     ],
     "seller": {
       "id": "example",
-      "name": "example",
-      "brand": {
-        "logotype": null,
-        "description": null
-      },
-      "login": "example",
-      "banner": null,
       "company": {
         "name": "example",
         "address": {},
-        "verified": true,
-        "representative_label": "example",
-        "tax_identification_number": "example",
-        "national_court_register_number": null,
-        "statistical_identification_number": "example"
-      },
-      "contact": {
-        "emails": [],
-        "phones": [],
-        "open_hours": [
-          {},
-          {}
-        ]
-      },
-      "listing": {
-        "url": "example"
-      },
-      "logotype": null,
-      "vacation": null,
-      "descriptions": {
-        "main": null,
-        "additional": null
-      },
-      "super_seller": null,
-      "privacy_policy": null,
-      "representation": null,
-      "category_listing": {
-        "url": "example"
+        "verified": true
       }
-    },
-    "charity": null,
-    "contact": {
-      "id": "example",
-      "emails": [
-        {}
-      ],
-      "phones": [
-        {}
-      ]
-    },
-    "product": {
-      "rating": null,
-      "reviews": null
-    },
-    "rebates": {
-      "bundles": []
     },
     "category": {
       "id": "258984",
       "name": "Pozostałe",
       "tree": "navigation-pl"
-    },
-    "delivery": {
-      "summary": [
-        {}
-      ]
     },
     "location": {
       "city": "Łubniany",
@@ -351,14 +216,6 @@ Example response from the API reference, abridged — real values depend on the 
       "province": "opolskie",
       "country_code": "PL"
     },
-    "campaigns": {
-      "summary": []
-    },
-    "watchlist": {
-      "is_watched": false
-    },
-    "automotive": {},
-    "info_boxes": [],
     "parameters": [
       {
         "id": null,
@@ -368,7 +225,6 @@ Example response from the API reference, abridged — real values depend on the 
         ]
       }
     ],
-    "attachments": [],
     "breadcrumbs": [
       {
         "id": "954b95b6-43cf-4104-8354-dea4d9b10ddf",
@@ -383,24 +239,11 @@ Example response from the API reference, abridged — real values depend on the 
         "type": "DEPARTMENT"
       }
     ],
-    "publication": {
-      "ended_at": null,
-      "ending_at": "2023-11-24T10:51:33Z",
-      "starting_at": null,
-      "availability": null
-    },
-    "installments": null,
     "selling_mode": {
-      "tax": null,
-      "cart": null,
-      "auction": null,
-      "buy_now": null,
-      "restricted": null,
       "advertisement": {
         "price": {},
         "price_prefix_label": null
-      },
-      "one_click_buy": null
+      }
     }
   },
   "price": "6.00",
@@ -414,35 +257,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `sku` | string |  |
-| `url` | string |  |
-| `bars` | any[] |  |
-| `icon` | string |  |
-| `name` | string |  |
-| `skin` | string |  |
-| `type` | integer |  |
-| `brand` | null |  |
-| `image` | string |  |
-| `offer` | object |  |
+| `sku` | string | Earlier response shape: offer number. |
+| `url` | string | URL of the offer or product page. |
+| `bars` | any[] | Earlier response shape: information bars of the page. |
+| `icon` | string | Earlier response shape: icon URL. |
+| `name` | string | Name of the offer or product. |
+| `skin` | string | Earlier response shape: page theme. |
+| `type` | integer | Earlier response shape: Allegro page type number. |
+| `brand` | null | Brand name. |
+| `image` | string | Main image URL. |
+| `offer` | object | Earlier response shape: offer details such as seller, delivery, category and parameters. |
 | `offer.id` | string |  |
-| `offer.seo` | object |  |
 | `offer.name` | string |  |
-| `offer.view` | object |  |
-| `offer.coins` | null |  |
-| `offer.stock` | null |  |
 | `offer.images[]` | object[] |  |
 | `offer.seller` | object |  |
-| `offer.charity` | null |  |
-| `offer.contact` | object |  |
-| `offer.product` | object |  |
-| `offer.rebates` | object |  |
 | `offer.category` | object |  |
-| `offer.delivery` | object |  |
 | `offer.location` | object |  |
+| `offer.parameters[]` | object[] |  |
+| `offer.breadcrumbs[]` | object[] |  |
+| `offer.selling_mode` | object |  |
+| `price` | object | Price as amount and currency. The example, in the earlier shape, shows it as a string. |
+| `route` | string | Earlier response shape: Allegro route of the page. |
+| `title` | string | Earlier response shape: page title block. |
+| `erotic` | boolean | Earlier response shape: true for adult offers. |
+| `offer_id` | string | Allegro offer number. |
+| `currency` | string | Currency code of the price. |
 
 ## Allegro Search API
 
-Allegro Search API. Query product listings by keyword, optional page number, or full allegro.pl listing URL. Returns results with prices, sellers, sponsorship flags and pagination.
+Search Allegro by keyword or listing URL and get offers with price in PLN, seller, image, delivery text, sponsored flag and pagination.
 
 `GET | POST https://api.piloterr.com/v2/allegro/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -450,8 +293,8 @@ Allegro Search API. Query product listings by keyword, optional page number, or 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword or full Allegro listing URL. |
-| `page` | number | — | Page number for keyword searches (default `1`). |
+| `query` | string | ✅ | A keyword, or an allegro.pl/listing URL that carries the search text in string or phrase. Only the search text and page number of a URL are used. |
+| `page` | number | — | Result page, from 1. When set, it replaces the page number of a listing URL. |
 
 ### Python example
 
@@ -577,7 +420,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | One entry per offer: product_id, offer_id, title, price, currency, listing_url, image_url, seller_name, seller_id, is_sponsored, delivery_info, position, rating |
 | `results[].price` | number |  |
 | `results[].title` | string |  |
 | `results[].currency` | string |  |
@@ -590,7 +433,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].seller_name` | string |  |
 | `results[].is_sponsored` | boolean |  |
 | `results[].delivery_info` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (offers on this page), total_results, total_pages and next, the listing URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -624,7 +467,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Allegro plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Allegro plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=allegro-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -640,7 +483,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/allegro/product` **300**, `/v2/allegro/search` **300**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/allegro/product` **300**, `/v2/allegro/search` **300**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=allegro-scraper) for plans.
 
 ### What data does the Allegro API return?
 
@@ -683,20 +526,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=allegro-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=allegro-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=allegro-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=allegro-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Allegro is a trademark of its respective owner. This repository is not affiliated with or endorsed by Allegro. Examples are released under the MIT license.</sub>
